@@ -1,0 +1,34 @@
+metadata:
+  title: SOC Lab FIM Canary File Modified or Deleted
+  author: Enterprise-SOC-Home-Lab-Wazuh
+  description: >-
+    Safe starter detection rule monitoring File Integrity Monitoring (FIM)
+    events inside dedicated lab watch folders (/opt/soc-lab-watch on Linux
+    and C:\SOC-Lab-Watch on Windows) to validate end-to-end alerting.
+  sigma_id: 8b26204d-f23f-4b16-9237-1e9d5071756a
+  status: experimental
+  level: medium
+  enabled: true
+  references:
+    - https://attack.mitre.org/techniques/T1565/001/
+    - https://documentation.wazuh.com/current/
+tags:
+  - attack.impact
+  - attack.t1565.001
+logsource:
+  category: file_change
+  product: wazuh
+detection:
+  selection_canary_path:
+    file.path|contains:
+      - "/opt/soc-lab-watch"
+      - "C:\\SOC-Lab-Watch"
+  selection_action:
+    event.action:
+      - "modified"
+      - "deleted"
+      - "added"
+  condition: selection_canary_path and selection_action
+falsepositives:
+  - Expected changes created during authorized FIM verification tests
+# Live lab validation status: PENDING (requires syscheck watch dirs configured)

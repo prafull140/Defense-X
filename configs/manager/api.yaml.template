@@ -1,0 +1,23 @@
+# ==============================================================================
+# SANITIZED REFERENCE TEMPLATE — Wazuh 5.0 Manager API Configuration
+# Actual live path on server: /var/wazuh-manager/api/configuration/api.yaml
+# NOTE: Reference template only — never commit real secrets or certificates.
+# Official docs: https://documentation.wazuh.com/current/
+# ==============================================================================
+
+# Bind address(es) — use ['0.0.0.0', '::'] only inside an isolated lab network
+# protected by UFW (allow 55000/TCP strictly from 192.168.56.0/24).
+# host: ['0.0.0.0', '::']
+# port: 55000
+
+# API logging configuration (logs stored in /var/wazuh-manager/logs/api.log)
+# logs:
+#   level: "info"       # critical | error | warning | info | debug
+#   format: "plain"     # plain | json
+
+# HTTPS settings (auto-configured by wazuh-install-5.0.0.sh -ap 192.168.56.10)
+# https:
+#   enabled: yes
+#   key: "api/configuration/ssl/server.key"
+#   cert: "api/configuration/ssl/server.crt"
+#   use_ca: False

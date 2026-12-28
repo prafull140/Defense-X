@@ -1,0 +1,28 @@
+# ==============================================================================
+# Custom Wazuh 5.0 WCS YAML Decoder — Synthetic SOC Lab Application Logs
+# Purpose: Demonstrates how Wazuh 5.0 parses raw text logs into structured
+#          Wazuh Common Schema (WCS) fields using check -> parse -> normalize.
+# Status:  EXPERIMENTAL (Syntax verified locally; live ingestion pending Phase 4)
+# Docs:    https://documentation.wazuh.com/current/
+#
+# Example input line in /var/log/soc-lab/app.log:
+#   2026-12-25T18:00:00Z WARN user=labuser src=192.168.56.40 action=login_failed
+# ==============================================================================
+name: decoder/soc-lab-app/0
+enabled: true
+metadata:
+  title: SOC Lab Demo Application Logs
+  author: Enterprise-SOC-Home-Lab-Wazuh
+  description: Parses structured key-value events from the synthetic SOC lab log file.
+parents:
+  - decoder/core-wazuh-message/0
+check:
+  - wazuh.protocol.location: string_eq("/var/log/soc-lab/app.log")
+parse|event.original:
+  - "<event.start/ISO8601Z> <log.level> user=<user.name> src=<source.ip/ip> action=<event.action>"
+normalize:
+  - map:
+      - event.kind: "event"
+      - event.dataset: "soc-lab-app"
+      - event.category:
+          - "authentication"

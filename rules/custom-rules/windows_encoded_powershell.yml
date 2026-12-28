@@ -1,0 +1,38 @@
+metadata:
+  title: Encoded PowerShell Command Execution (Windows)
+  author: Enterprise-SOC-Home-Lab-Wazuh
+  description: >-
+    Detects PowerShell launched with encoded command flags commonly used by
+    adversaries to obfuscate scripts and evade casual log review.
+  sigma_id: 6f26c8c4-4431-4935-8eca-8d0d2998967a
+  status: experimental
+  level: high
+  enabled: true
+  references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://attack.mitre.org/techniques/T1027/
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.defense-evasion
+  - attack.t1027
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_ps_binary:
+    process.name|endswith:
+      - "powershell.exe"
+      - "pwsh.exe"
+  selection_encoded_flag:
+    process.command_line|contains:
+      - " -enc "
+      - " -encodedcommand "
+      - " -ec "
+      - " /enc "
+      - " /encodedcommand "
+  condition: selection_ps_binary and selection_encoded_flag
+falsepositives:
+  - Legitimate enterprise deployment tools wrapping scripts in Base64
+  - Benign lab validation tests (see testing/scenarios/01-controlled-detection-tests.md)
+# Live lab validation status: PENDING (requires win-ep-01 + Sysmon/PowerShell logging)
