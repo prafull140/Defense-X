@@ -1,0 +1,30 @@
+metadata:
+  title: Repeated Failed SSH Login Attempts (Linux)
+  author: Enterprise-SOC-Home-Lab-Wazuh
+  description: >-
+    Detects SSH authentication failure events indicative of password guessing
+    or brute-force attempts against a Linux endpoint. Note: tune threshold/timeframe
+    correlation inside Wazuh 5.0 Security Analytics monitors to reduce noise.
+  sigma_id: e591cf65-3939-42ec-b945-505af465efc4
+  status: experimental
+  level: medium
+  enabled: true
+  references:
+    - https://attack.mitre.org/techniques/T1110/001/
+    - https://documentation.wazuh.com/current/
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+logsource:
+  category: authentication
+  product: linux
+detection:
+  selection_sshd_fail:
+    - "Failed password for"
+    - "Invalid user"
+    - "authentication failure"
+  condition: selection_sshd_fail
+falsepositives:
+  - Users mistyping their own SSH password
+  - Automated monitoring scripts with expired SSH keys or wrong usernames
+# Live lab validation status: PENDING (requires deployed lin-ep-01 VM)

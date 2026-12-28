@@ -1,0 +1,36 @@
+metadata:
+  title: Local Account Added to Windows Administrators Group
+  author: Enterprise-SOC-Home-Lab-Wazuh
+  description: >-
+    Detects Windows Security Event ID 4732 (member added to a security-enabled
+    local group) or command-line invocations adding users to Administrators,
+    indicating potential privilege escalation or persistence.
+  sigma_id: cf5412e2-0fec-42a2-a58a-bfad034bd8de
+  status: experimental
+  level: high
+  enabled: true
+  references:
+    - https://attack.mitre.org/techniques/T1098/
+    - https://attack.mitre.org/techniques/T1136/001/
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+  - attack.t1136.001
+logsource:
+  category: iam
+  product: windows
+detection:
+  selection_event_4732:
+    event.code: "4732"
+    group.name|contains:
+      - "Administrators"
+  selection_cli_add:
+    process.command_line|contains|all:
+      - "localgroup"
+      - "Administrators"
+      - "/add"
+  condition: selection_event_4732 or selection_cli_add
+falsepositives:
+  - Approved IT onboarding or local administrator provisioning
+# Live lab validation status: PENDING (requires win-ep-01 Windows Security logs)

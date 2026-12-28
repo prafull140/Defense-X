@@ -1,0 +1,32 @@
+<!--
+  ==============================================================================
+  SANITIZED REFERENCE TEMPLATE — Wazuh 5.0 Manager Configuration
+  Actual live path on server: /etc/wazuh-manager/wazuh-manager.conf
+  NOTE: This file is documentation/reference only (NOT a live deployment dump).
+        Never copy real private keys, certificates, or passwords into Git.
+  Official docs: https://documentation.wazuh.com/current/
+  ==============================================================================
+-->
+<wazuh_config>
+  <remote>
+    <!-- Primary Wazuh 5.x encrypted HTTPS agent channel -->
+    <https>
+      <port>1517</port>
+      <bind_addr>0.0.0.0</bind_addr>
+      <certificate>/etc/wazuh-manager/certs/remoted.pem</certificate>
+      <key>/etc/wazuh-manager/certs/remoted-key.pem</key>
+      <ca_certificate>/etc/wazuh-manager/certs/root-ca.pem</ca_certificate>
+    </https>
+
+    <!--
+      Optional backward-compatibility listener for legacy Wazuh 4.x agents ONLY.
+      Keep disabled ('no') if all lab endpoints run Wazuh 5.x agents.
+    -->
+    <legacy>
+      <enabled>no</enabled>
+      <port>1514</port>
+      <protocol>tcp</protocol>
+      <local_ip>0.0.0.0</local_ip>
+    </legacy>
+  </remote>
+</wazuh_config>
